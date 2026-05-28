@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  --edu-navy: #1a3b8b;
+  --edu-navy-dark: #152f6e;
+  --edu-blue-light: #e8efff;
+  --edu-bg: #f4f6fb;
+  --edu-green: #16a34a;
+  --edu-red: #dc2626;
+  --edu-amber: #d97706;
+}
+
+@theme inline {
+  --color-edu-navy: var(--edu-navy);
+  --color-edu-navy-dark: var(--edu-navy-dark);
+  --color-edu-blue-light: var(--edu-blue-light);
+  --color-edu-bg: var(--edu-bg);
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  background: var(--edu-bg);
+  color: #0f172a;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.edu-card {
+  @apply rounded-2xl bg-white shadow-md border border-slate-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+}
+
+.edu-glass {
+  @apply bg-white/70 backdrop-blur-xl border border-white/50 shadow-xl shadow-slate-200/50 rounded-2xl;
+}
+
+.edu-gradient-header {
+  background: linear-gradient(135deg, var(--edu-navy) 0%, #2563eb 100%);
+}
+
+/* Main content width: phone → tablet → laptop */
+.edu-main {
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .edu-main {
+    max-width: 48rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .edu-main {
+    max-width: 56rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .edu-main {
+    max-width: 64rem;
+  }
+}
+
+/* Full-bleed hero on mobile only; contained on tablet+ */
+.edu-hero-bleed {
+  margin-left: -1rem;
+  margin-right: -1rem;
+}
+
+.edu-hero-bleed-top {
+  margin-top: -1.25rem;
+}
+
+@media (min-width: 768px) {
+  .edu-hero-bleed,
+  .edu-hero-bleed-top {
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+  }
+}
+
+/* Responsive grids */
+.edu-grid-2 {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 1024px) {
+  .edu-grid-2 {
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .edu-split {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* Safe area for notched phones */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
